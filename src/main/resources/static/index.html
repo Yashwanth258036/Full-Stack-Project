@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow - Modern Task Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>TaskFlow</h1>
+        <p>Task Management</p>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-filter="all" onclick="handleFilter(event)">
+          <span class="icon">📋</span> All Tasks
+        </button>
+        <button class="nav-btn" data-filter="TODO" onclick="handleFilter(event)">
+          <span class="icon">⚪</span> To Do
+        </button>
+        <button class="nav-btn" data-filter="IN_PROGRESS" onclick="handleFilter(event)">
+          <span class="icon">🔄</span> In Progress
+        </button>
+        <button class="nav-btn" data-filter="DONE" onclick="handleFilter(event)">
+          <span class="icon">✅</span> Done
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Total Tasks: <span id="totalTasksCount">0</span></p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <h2 id="pageTitle">All Tasks</h2>
+        </div>
+        <div class="header-right">
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-box" 
+            placeholder="🔍 Search tasks..." 
+            onkeyup="handleSearch()"
+          />
+          <button class="btn btn-primary" onclick="toggleTaskForm()">+ New Task</button>
+        </div>
+      </header>
+
+      <!-- Task Form Modal -->
+      <div id="taskFormModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 id="formTitle">Create New Task</h3>
+            <button class="close-btn" onclick="toggleTaskForm()">&times;</button>
+          </div>
+          <form id="taskForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="taskTitle">Task Title *</label>
+              <input 
+                type="text" 
+                id="taskTitle" 
+                required 
+                placeholder="Enter task title" 
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="taskDescription">Description</label>
+              <textarea 
+                id="taskDescription" 
+                rows="4" 
+                placeholder="Enter task description"
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="taskAssignee">Assignee</label>
+                <input 
+                  type="text" 
+                  id="taskAssignee" 
+                  placeholder="Assign to..." 
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus">
+                  <option value="TODO">To Do</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="DONE">Done</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="taskDueDate">Due Date</label>
+              <input 
+                type="datetime-local" 
+                id="taskDueDate"
+              />
+            </div>
+
+            <input type="hidden" id="taskId" />
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Create Task</button>
+              <button type="button" class="btn btn-secondary" onclick="toggleTaskForm()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e8f5e9;">📊</div>
+          <div class="stat-info">
+            <p class="stat-label">Total</p>
+            <p class="stat-value" id="statTotal">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fff3e0;">⏳</div>
+          <div class="stat-info">
+            <p class="stat-label">To Do</p>
+            <p class="stat-value" id="statTodo">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e3f2fd;">🔄</div>
+          <div class="stat-info">
+            <p class="stat-label">In Progress</p>
+            <p class="stat-value" id="statInProgress">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #f3e5f5;">✅</div>
+          <div class="stat-info">
+            <p class="stat-label">Done</p>
+            <p class="stat-value" id="statDone">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section class="tasks-section">
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" onclick="switchView('grid')">
+            <span class="icon">⊞</span> Grid View
+          </button>
+          <button class="view-btn" data-view="list" onclick="switchView('list')">
+            <span class="icon">☰</span> List View
+          </button>
+        </div>
+
+        <div id="tasksContainer" class="tasks-grid">
+          <!-- Tasks will be loaded here -->
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <p class="empty-icon">📭</p>
+          <p class="empty-text">No tasks found</p>
+          <p class="empty-subtext">Create a new task to get started</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

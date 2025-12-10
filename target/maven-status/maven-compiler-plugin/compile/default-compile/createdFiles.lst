@@ -1,0 +1,8 @@
+com\example\taskflow\Task$TaskBuilder.class
+com\example\taskflow\TaskStatus.class
+com\example\taskflow\TaskNotFoundException.class
+com\example\taskflow\TaskRepository.class
+com\example\taskflow\Task.class
+com\example\taskflow\TaskflowApplication.class
+com\example\taskflow\TaskService.class
+com\example\taskflow\TaskController.class
