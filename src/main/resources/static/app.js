@@ -235,7 +235,12 @@ async function handleFormSubmit(event) {
       body: JSON.stringify(payload)
     });
     
-    if (!response.ok) throw new Error('Failed to save task');
+    if (!response.ok) {
+      const errText = await response.text().catch(() => 'Unknown server error');
+      console.error('Server error saving task:', errText);
+      showToast('Failed to save task: ' + (errText || 'server error'), 'error');
+      return;
+    }
     
     showToast(id ? 'Task updated successfully!' : 'Task created successfully!', 'success');
     toggleTaskForm();
@@ -291,7 +296,12 @@ async function changeStatus(id) {
       body: JSON.stringify({ ...task, status: nextStatus })
     });
     
-    if (!response.ok) throw new Error('Failed to update status');
+    if (!response.ok) {
+      const errText = await response.text().catch(() => 'Unknown server error');
+      console.error('Server error updating status:', errText);
+      showToast('Failed to update task status: ' + (errText || 'server error'), 'error');
+      return;
+    }
     
     showToast(`Task status changed to ${formatStatus(nextStatus)}`, 'success');
     loadTasks();
@@ -311,7 +321,12 @@ async function deleteTask(id) {
   try {
     const response = await fetch(`${API_BASE_URL}/${id}`, { method: 'DELETE' });
     
-    if (!response.ok) throw new Error('Failed to delete task');
+    if (!response.ok) {
+      const errText = await response.text().catch(() => 'Unknown server error');
+      console.error('Server error deleting task:', errText);
+      showToast('Failed to delete task: ' + (errText || 'server error'), 'error');
+      return;
+    }
     
     showToast('Task deleted successfully', 'success');
     loadTasks();
